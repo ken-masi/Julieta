@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Test.Controls"
+             x:Class="Test.ProductsPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,Auto,*,Auto">
+
+		<!-- Top Green Header -->
+		<Grid Grid.Row="0" HeightRequest="60">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#00FF00" Offset="0.0" />
+					<GradientStop Color="#085E08" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+		
+
+		<Grid ColumnDefinitions="Auto,*,Auto">
+				<!-- Hamburger Menu -->
+				<Button Grid.Column="0"
+                        Text="☰"
+                        FontSize="28"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnMenuClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="Products"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label Text="Browse our selection"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+
+				<!-- Cart Button -->
+				<Button Grid.Column="2"
+                        HeightRequest="45"
+                        WidthRequest="45"
+                        Text="🛒"
+                        FontSize="20"
+                        BackgroundColor="White"
+                        CornerRadius="18"
+                        Padding="0"
+                        Clicked="OnCartClicked"
+                        HorizontalOptions="End"
+                        />
+			</Grid>
+		</Grid>
+
+		<!-- Search and Filter Bar -->
+		<Grid Grid.Row="1" 
+              Padding="15"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+			<!-- Search Bar -->
+			<Frame Grid.Column="0"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   HasShadow="False"
+                   Padding="0"
+                   BorderColor="#E0E0E0">
+				<Grid ColumnDefinitions="Auto,*">
+					<Label Grid.Column="0"
+                           Text="🔍"
+                           FontSize="18"
+                           VerticalOptions="Center"
+                           Margin="10,0,0,0"/>
+					<Entry Grid.Column="1"
+                           x:Name="SearchEntry"
+                           Placeholder="Search"
+                           BackgroundColor="Transparent"
+                           TextColor="#2D3E50"
+                           PlaceholderColor="#95A5A6"
+                           FontSize="14"
+                           VerticalOptions="Center"/>
+				</Grid>
+			</Frame>
+
+			<!-- Category Button -->
+			<Frame Grid.Column="1"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   HasShadow="False"
+                   Padding="12,8"
+                   BorderColor="#E0E0E0">
+				<Frame.GestureRecognizers>
+					<TapGestureRecognizer Tapped="OnCategoryClicked"/>
+				</Frame.GestureRecognizers>
+				<HorizontalStackLayout Spacing="5">
+					<Label Text="👤"
+                           FontSize="16"
+                           VerticalOptions="Center"/>
+					<Label Text="Category"
+                           FontSize="14"
+                           TextColor="#2D3E50"
+                           VerticalOptions="Center"/>
+					<Label Text="˅"
+                           FontSize="12"
+                           TextColor="#7F8C8D"
+                           VerticalOptions="Center"/>
+				</HorizontalStackLayout>
+			</Frame>
+		</Grid>
+
+		<!-- Products List -->
+		<ScrollView Grid.Row="2">
+			<VerticalStackLayout Padding="15" Spacing="15">
+
+				<!-- Product 1: Cola Regular -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="0"
+                       BorderColor="Transparent">
+					<Grid RowDefinitions="200,Auto">
+						<!-- Product Image -->
+						<Frame Grid.Row="0"
+                               BackgroundColor="#2D2D2D"
+                               CornerRadius="15"
+                               Padding="0"
+                               Margin="0"
+                               HasShadow="False">
+							<Image Source="cola_regular.png"
+                                   Aspect="AspectFill"
+                                   HeightRequest="200"/>
+						</Frame>
+
+						<!-- Product Details -->
+						<Grid Grid.Row="1" 
+                              Padding="15"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              RowSpacing="5">
+
+							<Label Grid.Row="0"
+                                   Text="Cola Regular"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+
+							<Label Grid.Row="1"
+                                   Text="1 case (24 bottles, 350ml each)"
+                                   FontSize="12"
+                                   TextColor="#7F8C8D"/>
+
+							<Grid Grid.Row="2" 
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  Margin="0,5,0,0">
+
+								<Label Grid.Column="0"
+                                       Text="₱480.00"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B5CF6"
+                                       VerticalOptions="Center"/>
+
+								<Button Grid.Column="2"
+                                        Text="+ Add to Cart"
+                                        BackgroundColor="#8B5CF6"
+                                        TextColor="White"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        CornerRadius="20"
+                                        Padding="20,8"
+                                        Clicked="OnAddToCartClicked"
+                                        CommandParameter="Cola Regular"/>
+							</Grid>
+
+							<Label Grid.Row="3"
+                                   Text="per case"
+                                   FontSize="11"
+                                   TextColor="#95A5A6"/>
+						</Grid>
+					</Grid>
+				</Frame>
+
+				<!-- Product 2: Cola Zero -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="0"
+                       BorderColor="Transparent">
+					<Grid RowDefinitions="200,Auto">
+						<!-- Product Image with NEW Badge -->
+						<Frame Grid.Row="0"
+                               BackgroundColor="#CC0000"
+                               CornerRadius="15"
+                               Padding="0"
+                               Margin="0"
+                               HasShadow="False">
+							<Grid>
+								<Image Source="cola_zero.png"
+                                       Aspect="AspectFill"
+                                       HeightRequest="200"/>
+
+								<!-- NEW Badge -->
+								<Frame BackgroundColor="#00D9A3"
+                                       CornerRadius="15"
+                                       Padding="8,4"
+                                       HasShadow="False"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Start"
+                                       Margin="10">
+									<Label Text="NEW"
+                                           FontSize="11"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+								</Frame>
+							</Grid>
+						</Frame>
+
+						<!-- Product Details -->
+						<Grid Grid.Row="1" 
+                              Padding="15"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              RowSpacing="5">
+
+							<Label Grid.Row="0"
+                                   Text="Cola Zero"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+
+							<Label Grid.Row="1"
+                                   Text="1 case (24 bottles, 350ml each)"
+                                   FontSize="12"
+                                   TextColor="#7F8C8D"/>
+
+							<Grid Grid.Row="2" 
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  Margin="0,5,0,0">
+
+								<Label Grid.Column="0"
+                                       Text="₱480.00"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B5CF6"
+                                       VerticalOptions="Center"/>
+
+								<Button Grid.Column="2"
+                                        Text="+ Add to Cart"
+                                        BackgroundColor="#8B5CF6"
+                                        TextColor="White"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        CornerRadius="20"
+                                        Padding="20,8"
+                                        Clicked="OnAddToCartClicked"
+                                        CommandParameter="Cola Zero"/>
+							</Grid>
+
+							<Label Grid.Row="3"
+                                   Text="per case"
+                                   FontSize="11"
+                                   TextColor="#95A5A6"/>
+						</Grid>
+					</Grid>
+				</Frame>
+
+				<!-- Product 3: Orange Soda -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="0"
+                       BorderColor="Transparent">
+					<Grid RowDefinitions="200,Auto">
+						<!-- Product Image with 10% OFF Badge -->
+						<Frame Grid.Row="0"
+                               BackgroundColor="#1A1A1A"
+                               CornerRadius="15"
+                               Padding="0"
+                               Margin="0"
+                               HasShadow="False">
+							<Grid>
+								<Image Source="orange_soda.png"
+                                       Aspect="AspectFill"
+                                       HeightRequest="200"/>
+
+								<!-- 10% OFF Badge -->
+								<Frame BackgroundColor="#FF1493"
+                                       CornerRadius="20"
+                                       Padding="10,6"
+                                       HasShadow="False"
+                                       HorizontalOptions="End"
+                                       VerticalOptions="Start"
+                                       Margin="10">
+									<Label Text="10% off"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+								</Frame>
+							</Grid>
+						</Frame>
+
+						<!-- Product Details -->
+						<Grid Grid.Row="1" 
+                              Padding="15"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              RowSpacing="5">
+
+							<Label Grid.Row="0"
+                                   Text="Orange Soda"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+
+							<Label Grid.Row="1"
+                                   Text="1 case (24 bottles, 300ml each)"
+                                   FontSize="12"
+                                   TextColor="#7F8C8D"/>
+
+							<Grid Grid.Row="2" 
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  Margin="0,5,0,0">
+
+								<Label Grid.Column="0"
+                                       Text="₱450.00"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#8B5CF6"
+                                       VerticalOptions="Center"/>
+
+								<Button Grid.Column="2"
+                                        Text="+ Add to Cart"
+                                        BackgroundColor="#8B5CF6"
+                                        TextColor="White"
+                                        FontSize="14"
+                                        FontAttributes="Bold"
+                                        CornerRadius="20"
+                                        Padding="20,8"
+                                        Clicked="OnAddToCartClicked"
+                                        CommandParameter="Orange Soda"/>
+							</Grid>
+
+							<Label Grid.Row="3"
+                                   Text="per case"
+                                   FontSize="11"
+                                   TextColor="#95A5A6"/>
+						</Grid>
+					</Grid>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<controls:BottomNavigationBar Grid.Row="3"/>
+
+	</Grid>
+
+</ContentPage>

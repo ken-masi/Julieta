@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.PurchaseCompletedPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False"
+             NavigationPage.HasBackButton="False">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- Top Green Header -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#00FF00" Offset="0.0" />
+					<GradientStop Color="#085E08" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*">
+				<!-- Back Button -->
+				<Button Grid.Column="0"
+                        Text="←"
+                        FontSize="30"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="Purchase Completed"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label Text="Order placed successfully"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Grid>
+
+		<!-- Main Content -->
+		<ScrollView Grid.Row="1" Padding="20">
+			<VerticalStackLayout Spacing="20" 
+                               VerticalOptions="Center"
+                               Margin="0,20,0,0">
+
+				<!-- Success Icon -->
+				<Frame BackgroundColor="#00C853"
+                       CornerRadius="75"
+                       Padding="0"
+                       HasShadow="True"
+                       WidthRequest="150"
+                       HeightRequest="150"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,20">
+					<Grid>
+						<!-- Checkmark Icon -->
+						<Label Text="✓"
+                               FontSize="80"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+					</Grid>
+				</Frame>
+
+				<!-- Success Message -->
+				<Label Text="Purchase Completed"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#2D3E50"
+                       HorizontalTextAlignment="Center"/>
+
+				<Label Text="Your order has been placed successfully! We'll process it and deliver it to your address soon."
+                       FontSize="14"
+                       TextColor="#7F8C8D"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap"
+                       Margin="0,0,0,10"/>
+
+				<!-- Order Summary Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<VerticalStackLayout Spacing="12">
+						<Label Text="Order Summary"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+
+						<!-- Subtotal -->
+						<Grid ColumnDefinitions="*,Auto">
+							<Label Grid.Column="0"
+                                   Text="Subtotal:"
+                                   FontSize="14"
+                                   TextColor="#5A6C7D"/>
+							<Label Grid.Column="1"
+                                   Text="₱960.00"
+                                   FontSize="14"
+                                   TextColor="#2D3E50"/>
+						</Grid>
+
+						<!-- Divider -->
+						<BoxView HeightRequest="1" 
+                                 Color="#E0E0E0" 
+                                 Margin="0,5,0,5"/>
+
+						<!-- Total -->
+						<Grid ColumnDefinitions="*,Auto">
+							<Label Grid.Column="0"
+                                   Text="Total:"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+							<Label Grid.Column="1"
+                                   Text="₱960.00"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#00C853"/>
+						</Grid>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Products Button -->
+				<Button Text="🏠 Products"
+                        BackgroundColor="#00C853"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnProductsClicked"
+                        Margin="0,10,0,0"/>
+
+				<!-- My Orders Button -->
+				<Button Text="📦 My Orders"
+                        BackgroundColor="#00C853"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        Clicked="OnMyOrdersClicked"/>
+
+				<!-- Track Order Info -->
+				<Label Text="You can track your order status in the 'My Orders' section"
+                       FontSize="12"
+                       TextColor="#95A5A6"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap"
+                       Margin="0,10,0,0"/>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+
+</ContentPage>

@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Test.Controls"
+             x:Class="Test.HomePage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*,Auto">
+
+		<!-- Top Green Header with Menu and Logo -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#00FF00" Offset="0.0" />
+					<GradientStop Color="#085E08" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*,Auto">
+				<!-- Hamburger Menu -->
+				<Button Grid.Column="0"
+                        Text="☰"
+                        FontSize="28"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnMenuClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Logo -->
+				<Image Grid.Column="1"
+                       Source="julieta_remove.png"
+                       HeightRequest="40"
+                       WidthRequest="40"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+			</Grid>
+		</Grid>
+
+		<!-- Main Content - Menu Grid -->
+		<ScrollView Grid.Row="1">
+			<VerticalStackLayout Padding="20" Spacing="15">
+
+				<!-- Row 1: Home and Products -->
+				<Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+					<!-- Home Card -->
+					<Frame Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnHomeClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#4FC3F7"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="🏠"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="Home"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Welcome and announcements"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+
+					<!-- Products Card -->
+					<Frame Grid.Column="1"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnProductsClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#4DB6AC"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="🛍️"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="Products"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Browse our product"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+				</Grid>
+
+				<!-- Row 2: FAQs and Contacts -->
+				<Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+					<!-- FAQs Card -->
+					<Frame Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnFAQsClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#BA68C8"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="❓"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="FAQs"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Common questions answered"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+
+					<!-- Contacts Card -->
+					<Frame Grid.Column="1"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnContactsClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#FF8A65"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="📞"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="Contacts"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Get in touch with us"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+				</Grid>
+
+				<!-- Row 3: About Us and View My Orders -->
+				<Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+
+					<!-- About Us Card -->
+					<Frame Grid.Column="0"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnAboutUsClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#EC407A"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="ℹ️"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="About Us"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Learn about our business"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+
+					<!-- View My Orders Card -->
+					<Frame Grid.Column="1"
+                           BackgroundColor="White"
+                           CornerRadius="15"
+                           HasShadow="True"
+                           Padding="20"
+                           BorderColor="Transparent">
+						<Frame.GestureRecognizers>
+							<TapGestureRecognizer Tapped="OnViewOrdersClicked"/>
+						</Frame.GestureRecognizers>
+
+						<VerticalStackLayout Spacing="10" 
+                                           HorizontalOptions="Center">
+							<!-- Icon Circle -->
+							<Frame BackgroundColor="#AB47BC"
+                                   CornerRadius="30"
+                                   Padding="15"
+                                   HasShadow="False"
+                                   WidthRequest="60"
+                                   HeightRequest="60"
+                                   HorizontalOptions="Center">
+								<Label Text="📦"
+                                       FontSize="28"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+							</Frame>
+
+							<Label Text="View My Orders"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"
+                                   HorizontalOptions="Center"/>
+
+							<Label Text="Orders"
+                                   FontSize="11"
+                                   TextColor="#7F8C8D"
+                                   HorizontalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</Frame>
+				</Grid>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+
+		<!-- Bottom Navigation Bar -->
+		<controls:BottomNavigationBar Grid.Row="2"/>
+
+	</Grid>
+
+</ContentPage>

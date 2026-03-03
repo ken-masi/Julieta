@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.TransactionHistoryPage"
+             BackgroundColor="#E8F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- Top Blue Header -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#2196F3" Offset="0.0" />
+					<GradientStop Color="#00BCD4" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*">
+				<!-- Back Button -->
+				<Button Grid.Column="0"
+                        Text="←"
+                        FontSize="30"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="Transaction History"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label x:Name="TransactionCountLabel"
+                           Text="0 completed transaction(s)"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Grid>
+
+		<!-- Main Content -->
+		<Grid Grid.Row="1">
+
+			<!-- Empty State (Visible when no transactions) -->
+			<VerticalStackLayout x:Name="EmptyStateContainer"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               Spacing="20"
+                               Padding="40"
+                               IsVisible="True">
+
+				<!-- Shopping Bag Icon -->
+				<Frame BackgroundColor="#B3E5FC"
+                       CornerRadius="75"
+                       Padding="0"
+                       HasShadow="False"
+                       WidthRequest="150"
+                       HeightRequest="150"
+                       HorizontalOptions="Center">
+					<Label Text="🛍️"
+                           FontSize="80"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+				</Frame>
+
+				<!-- No Transactions Text -->
+				<Label Text="No transactions yet"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#2D3E50"
+                       HorizontalTextAlignment="Center"/>
+
+				<Label Text="Your completed orders will appear here"
+                       FontSize="14"
+                       TextColor="#7F8C8D"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,-10,0,0"/>
+
+				<!-- Start Shopping Button -->
+				<Button Text="Start Shopping"
+                        BackgroundColor="#2196F3"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="25"
+                        HeightRequest="50"
+                        WidthRequest="200"
+                        Margin="0,10,0,0"
+                        Clicked="OnStartShoppingClicked"/>
+
+			</VerticalStackLayout>
+
+			<!-- Transaction List (Hidden when empty) -->
+			<ScrollView x:Name="TransactionListContainer"
+                       IsVisible="False"
+                       Padding="15">
+				<VerticalStackLayout x:Name="TransactionList"
+                                   Spacing="15">
+					<!-- Transaction items will be added here dynamically -->
+				</VerticalStackLayout>
+			</ScrollView>
+
+		</Grid>
+
+	</Grid>
+
+</ContentPage>

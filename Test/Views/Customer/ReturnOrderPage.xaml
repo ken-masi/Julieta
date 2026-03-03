@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.ReturnOrderPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*,Auto">
+
+		<!-- Top Red Header -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#E91E63" Offset="0.0" />
+					<GradientStop Color="#C2185B" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*">
+				<!-- Back Button -->
+				<Button Grid.Column="0"
+                        Text="←"
+                        FontSize="30"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="Return Order"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label Text="Submit a return request"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Grid>
+
+		<!-- Main Content -->
+		<ScrollView Grid.Row="1" Padding="15">
+			<VerticalStackLayout Spacing="15">
+
+				<!-- Product Name Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<VerticalStackLayout Spacing="10">
+						<HorizontalStackLayout Spacing="8">
+							<Label Text="✓"
+                                   FontSize="16"
+                                   TextColor="#00C853"
+                                   VerticalOptions="Center"/>
+							<Label Text="Product Name"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+						</HorizontalStackLayout>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               HasShadow="False"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+							<Entry x:Name="ProductNameEntry"
+                                   Placeholder="Enter product name..."
+                                   PlaceholderColor="#95A5A6"
+                                   TextColor="#2D3E50"
+                                   FontSize="14"
+                                   Margin="10,0"/>
+						</Frame>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Brand Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<VerticalStackLayout Spacing="10">
+						<Label Text="Brand"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               HasShadow="False"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+							<Entry x:Name="BrandEntry"
+                                   Placeholder="Enter brand name..."
+                                   PlaceholderColor="#95A5A6"
+                                   TextColor="#2D3E50"
+                                   FontSize="14"
+                                   Margin="10,0"/>
+						</Frame>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Quantity Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<VerticalStackLayout Spacing="10">
+						<Label Text="Quantity"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               HasShadow="False"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+							<Entry x:Name="QuantityEntry"
+                                   Text="1"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#95A5A6"
+                                   TextColor="#2D3E50"
+                                   FontSize="14"
+                                   Margin="10,0"/>
+						</Frame>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Reason for Return Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<VerticalStackLayout Spacing="10">
+						<Label Text="Reason for Return"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               HasShadow="False"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+							<Editor x:Name="ReasonEditor"
+                                    Placeholder=""
+                                    PlaceholderColor="#95A5A6"
+                                    TextColor="#2D3E50"
+                                    FontSize="14"
+                                    HeightRequest="100"
+                                    AutoSize="TextChanges"
+                                    Margin="10,5"/>
+						</Frame>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Notes (Optional) Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent"
+                       Margin="0,0,0,10">
+					<VerticalStackLayout Spacing="10">
+						<Label Text="Notes (Optional)"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+
+						<Frame BackgroundColor="White"
+                               CornerRadius="10"
+                               HasShadow="False"
+                               Padding="0"
+                               BorderColor="#E0E0E0">
+							<Editor x:Name="NotesEditor"
+                                    Placeholder="Add any additional notes or details a"
+                                    PlaceholderColor="#95A5A6"
+                                    TextColor="#2D3E50"
+                                    FontSize="14"
+                                    HeightRequest="100"
+                                    AutoSize="TextChanges"
+                                    Margin="10,5"/>
+						</Frame>
+
+						<Label Text="Provide additional details to help us process your return faster"
+                               FontSize="11"
+                               TextColor="#95A5A6"
+                               LineBreakMode="WordWrap"
+                               Margin="0,5,0,0"/>
+					</VerticalStackLayout>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- Bottom Section -->
+		<VerticalStackLayout Grid.Row="2" 
+                           Spacing="10"
+                           Padding="15"
+                           BackgroundColor="White">
+
+			<!-- Submit Button -->
+			<Button Text="Submit Return Request"
+                    BackgroundColor="#FF6B8A"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Clicked="OnSubmitClicked"/>
+
+			<!-- Info Text -->
+			<Label Text="We'll review your return request within 24-48 hours and contact you via your registered contact number"
+                   FontSize="11"
+                   TextColor="#95A5A6"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap"
+                   Margin="0,0,0,10"/>
+		</VerticalStackLayout>
+
+	</Grid>
+
+</ContentPage>

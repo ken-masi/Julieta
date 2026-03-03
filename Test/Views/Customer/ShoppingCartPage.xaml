@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.ShoppingCartPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*,Auto,Auto">
+
+		<!-- Top Green Header -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#00FF00" Offset="0.0" />
+					<GradientStop Color="#085E08" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*">
+				<!-- Back Button -->
+				<Button Grid.Column="0"
+                        Text="←"
+                        FontSize="30"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="Shopping Cart"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label x:Name="ItemCountLabel"
+                           Text="1 item(s)"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Grid>
+
+		<!-- Cart Items List -->
+		<ScrollView Grid.Row="1" Padding="15">
+			<VerticalStackLayout Spacing="15">
+
+				<!-- Cart Item 1 -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="15"
+                       BorderColor="Transparent">
+					<Grid ColumnDefinitions="80,*,Auto" ColumnSpacing="15">
+
+						<!-- Product Image -->
+						<Frame Grid.Column="0"
+                               BackgroundColor="#2D2D2D"
+                               CornerRadius="10"
+                               Padding="0"
+                               HasShadow="False"
+                               WidthRequest="80"
+                               HeightRequest="80">
+							<Image Source="cola_regular.png"
+                                   Aspect="AspectFill"/>
+						</Frame>
+
+						<!-- Product Details -->
+						<VerticalStackLayout Grid.Column="1" 
+                                           VerticalOptions="Center"
+                                           Spacing="8">
+							<Label Text="Cola Regular"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="#2D3E50"/>
+
+							<Label x:Name="PriceLabel"
+                                   Text="₱480.00"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#8B5CF6"/>
+
+							<!-- Quantity Controls -->
+							<HorizontalStackLayout Spacing="10">
+								<!-- Minus Button -->
+								<Frame BackgroundColor="#E0E0E0"
+                                       CornerRadius="5"
+                                       Padding="0"
+                                       HasShadow="False"
+                                       WidthRequest="30"
+                                       HeightRequest="30">
+									<Frame.GestureRecognizers>
+										<TapGestureRecognizer Tapped="OnDecreaseQuantityClicked"/>
+									</Frame.GestureRecognizers>
+									<Label Text="−"
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           TextColor="#2D3E50"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- Quantity Display -->
+								<Label x:Name="QuantityLabel"
+                                       Text="1"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="#2D3E50"
+                                       WidthRequest="30"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+
+								<!-- Plus Button -->
+								<Frame BackgroundColor="#00C853"
+                                       CornerRadius="5"
+                                       Padding="0"
+                                       HasShadow="False"
+                                       WidthRequest="30"
+                                       HeightRequest="30">
+									<Frame.GestureRecognizers>
+										<TapGestureRecognizer Tapped="OnIncreaseQuantityClicked"/>
+									</Frame.GestureRecognizers>
+									<Label Text="+"
+                                           FontSize="20"
+                                           FontAttributes="Bold"
+                                           TextColor="White"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+							</HorizontalStackLayout>
+						</VerticalStackLayout>
+
+						<!-- Delete Button -->
+						<Frame Grid.Column="2"
+                               BackgroundColor="#FFE8E8"
+                               CornerRadius="8"
+                               Padding="8"
+                               HasShadow="False"
+                               WidthRequest="40"
+                               HeightRequest="40"
+                               VerticalOptions="Start">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnDeleteItemClicked"/>
+							</Frame.GestureRecognizers>
+							<Label Text="🗑️"
+                                   FontSize="20"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+						</Frame>
+
+					</Grid>
+				</Frame>
+
+				<!-- Subtotal Card -->
+				<Frame BackgroundColor="White"
+                       CornerRadius="15"
+                       HasShadow="True"
+                       Padding="20"
+                       BorderColor="Transparent">
+					<Grid ColumnDefinitions="*,Auto">
+						<Label Grid.Column="0"
+                               Text="Subtotal:"
+                               FontSize="16"
+                               TextColor="#5A6C7D"
+                               VerticalOptions="Center"/>
+						<Label Grid.Column="1"
+                               x:Name="SubtotalLabel"
+                               Text="₱480.00"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"
+                               VerticalOptions="Center"/>
+					</Grid>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+		<!-- Total Section -->
+		<Frame Grid.Row="2"
+               BackgroundColor="White"
+               CornerRadius="0"
+               HasShadow="False"
+               Padding="20,15"
+               BorderColor="#E0E0E0">
+			<Grid ColumnDefinitions="*,Auto">
+				<Label Grid.Column="0"
+                       Text="Total:"
+                       FontSize="16"
+                       FontAttributes="Bold"
+                       TextColor="#2D3E50"
+                       VerticalOptions="Center"/>
+				<Label Grid.Column="1"
+                       x:Name="TotalLabel"
+                       Text="₱480.00"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#2D3E50"
+                       VerticalOptions="Center"/>
+			</Grid>
+		</Frame>
+
+		<!-- Checkout Button -->
+		<Button Grid.Row="3"
+                Text="Proceed to Checkout"
+                BackgroundColor="#00C853"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                HeightRequest="55"
+                Margin="15,10,15,20"
+                Clicked="OnCheckoutClicked"/>
+
+	</Grid>
+
+</ContentPage>

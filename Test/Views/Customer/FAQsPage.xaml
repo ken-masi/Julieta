@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.FAQsPage"
+             BackgroundColor="#F5F5F5"
+             NavigationPage.HasNavigationBar="False">
+
+	<Grid RowDefinitions="Auto,*">
+
+		<!-- Top Green Header -->
+		<Grid Grid.Row="0" 
+              HeightRequest="60"
+              Padding="15,0">
+			<Grid.Background>
+				<LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+					<GradientStop Color="#00FF00" Offset="0.0" />
+					<GradientStop Color="#085E08" Offset="1.0" />
+				</LinearGradientBrush>
+			</Grid.Background>
+
+			<Grid ColumnDefinitions="Auto,*">
+				<!-- Back Button -->
+				<Button Grid.Column="0"
+                        Text="←"
+                        FontSize="30"
+                        TextColor="White"
+                        BackgroundColor="Transparent"
+                        Clicked="OnBackClicked"
+                        WidthRequest="50"
+                        HorizontalOptions="Start"/>
+
+				<!-- Title Section -->
+				<VerticalStackLayout Grid.Column="1" 
+                                    VerticalOptions="Center"
+                                    Spacing="0"
+                                    Margin="10,0,0,0">
+					<Label Text="FAQs"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+					<Label Text="Frequently Asked Questions"
+                           FontSize="12"
+                           TextColor="White"
+                           Opacity="0.9"/>
+				</VerticalStackLayout>
+			</Grid>
+		</Grid>
+
+		<!-- Main Content -->
+		<ScrollView Grid.Row="1" Padding="20">
+			<VerticalStackLayout Spacing="15">
+
+				<!-- Need Help Card -->
+				<Frame BackgroundColor="#FFF5F5"
+                       CornerRadius="10"
+                       HasShadow="False"
+                       Padding="20"
+                       BorderColor="#FFE5E5">
+					<VerticalStackLayout Spacing="8">
+						<Label Text="Need Help?"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2D3E50"/>
+						<Label Text="Find answers to common questions below. If you need further assistance, contact our support team."
+                               FontSize="14"
+                               TextColor="#7F8C8D"
+                               LineBreakMode="WordWrap"/>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 1 -->
+				<Frame x:Name="FAQ1Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<!-- Question -->
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ1Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="How do I place an order?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ1Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<!-- Answer (Hidden by default) -->
+						<VerticalStackLayout x:Name="FAQ1Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="To place an order, browse our products, select the items you want, add them to your cart, and proceed to checkout. You can pay using various payment methods available."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 2 -->
+				<Frame x:Name="FAQ2Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ2Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="What payment methods do you accept?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ2Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ2Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="We accept various payment methods including credit/debit cards, online banking, GCash, PayMaya, and cash on delivery (COD) in selected areas."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 3 -->
+				<Frame x:Name="FAQ3Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ3Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="How long does delivery take?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ3Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ3Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="Delivery typically takes 2-5 business days depending on your location. For Metro Manila, delivery is usually within 1-2 days. You will receive a tracking number once your order is shipped."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 4 -->
+				<Frame x:Name="FAQ4Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ4Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="Can I modify my order after placing it?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ4Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ4Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="You can modify your order within 30 minutes of placing it by contacting our support team. After this period, modifications may not be possible as the order might already be in processing."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 5 -->
+				<Frame x:Name="FAQ5Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ5Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="What is the minimum order quantity?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ5Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ5Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="The minimum order quantity is ₱500 for delivery. Orders below this amount may require a small delivery fee or can be picked up at our location."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 6 -->
+				<Frame x:Name="FAQ6Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ6Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="Do you offer discounts or promos?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ6Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ6Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="Yes! We regularly offer discounts and promotional deals. Follow our social media pages or check the app's home page for the latest promos and special offers."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- FAQ 7 -->
+				<Frame x:Name="FAQ7Frame"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       HasShadow="True"
+                       Padding="0">
+					<VerticalStackLayout Spacing="0">
+						<Grid Padding="20">
+							<Grid.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnFAQ7Clicked"/>
+							</Grid.GestureRecognizers>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="*"/>
+								<ColumnDefinition Width="Auto"/>
+							</Grid.ColumnDefinitions>
+
+							<Label Grid.Column="0"
+                                   Text="What if I receive damaged products?"
+                                   FontSize="16"
+                                   TextColor="#2D3E50"
+                                   VerticalOptions="Center"/>
+
+							<Label Grid.Column="1"
+                                   x:Name="FAQ7Arrow"
+                                   Text="˅"
+                                   FontSize="20"
+                                   TextColor="#7F8C8D"
+                                   VerticalOptions="Center"/>
+						</Grid>
+
+						<VerticalStackLayout x:Name="FAQ7Answer"
+                                           IsVisible="False"
+                                           Padding="20,0,20,20">
+							<BoxView HeightRequest="1" Color="#E0E0E0" Margin="0,0,0,15"/>
+							<Label Text="If you receive damaged products, please take photos and contact our support team immediately within 24 hours of delivery. We will arrange for a replacement or refund according to our return policy."
+                                   FontSize="14"
+                                   TextColor="#7F8C8D"
+                                   LineBreakMode="WordWrap"/>
+						</VerticalStackLayout>
+					</VerticalStackLayout>
+				</Frame>
+
+			</VerticalStackLayout>
+		</ScrollView>
+
+	</Grid>
+
+</ContentPage>

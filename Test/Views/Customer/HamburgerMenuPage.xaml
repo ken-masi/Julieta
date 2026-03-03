@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Test.HamburgerMenuPage"
+             BackgroundColor="Transparent">
+
+	<!-- Semi-transparent overlay -->
+	<Grid>
+		<Grid.GestureRecognizers>
+			<TapGestureRecognizer Tapped="OnOverlayTapped"/>
+		</Grid.GestureRecognizers>
+
+		<!-- Dark overlay background -->
+		<BoxView BackgroundColor="Black"
+                 Opacity="0.5"/>
+
+		<!-- Menu Container -->
+		<Frame x:Name="MenuFrame"
+               BackgroundColor="White"
+               CornerRadius="0"
+               Padding="0"
+               HasShadow="True"
+               HorizontalOptions="Start"
+               WidthRequest="280"
+               TranslationX="-280">
+
+			<Grid RowDefinitions="Auto,*,Auto">
+
+				<!-- Green Header Section -->
+				<Grid Grid.Row="0"
+                      Padding="20">
+					<Grid.Background>
+						<LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+							<GradientStop Color="#00FF00" Offset="0.0" />
+							<GradientStop Color="#085E08" Offset="1.0" />
+						</LinearGradientBrush>
+					</Grid.Background>
+
+					<Grid RowDefinitions="Auto,Auto,Auto">
+						<!-- Close Button -->
+						<Button Grid.Row="0"
+                                Text="✕"
+                                FontSize="24"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                Clicked="OnCloseClicked"
+                                HorizontalOptions="End"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                Margin="0,0,0,10"/>
+
+						<!-- App Title -->
+						<VerticalStackLayout Grid.Row="1" Spacing="5">
+							<Label Text="Julieta"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="White"/>
+							<Label Text="Premium Soft Drinks"
+                                   FontSize="12"
+                                   TextColor="White"
+                                   Opacity="0.9"/>
+						</VerticalStackLayout>
+
+						<!-- User Info Card -->
+						<Frame Grid.Row="2"
+                               BackgroundColor="#FFFFFF30"
+                               CornerRadius="10"
+                               Padding="15"
+                               HasShadow="False"
+                               Margin="0,15,0,0">
+							<HorizontalStackLayout Spacing="12">
+								<!-- User Icon -->
+								<Frame BackgroundColor="#FFFFFF50"
+                                       CornerRadius="25"
+                                       Padding="0"
+                                       HasShadow="False"
+                                       WidthRequest="50"
+                                       HeightRequest="50">
+									<Label Text="👤"
+                                           FontSize="28"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- User Info -->
+								<VerticalStackLayout Spacing="3" VerticalOptions="Center">
+									<Label Text="Welcome back"
+                                           FontSize="11"
+                                           TextColor="White"
+                                           Opacity="0.9"/>
+									<Label Text="Costumer Name"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="White"/>
+								</VerticalStackLayout>
+							</HorizontalStackLayout>
+						</Frame>
+					</Grid>
+				</Grid>
+
+				<!-- Menu Items Section -->
+				<ScrollView Grid.Row="1" Padding="0,20">
+					<VerticalStackLayout Spacing="0">
+
+						<!-- Transaction History -->
+						<Frame BackgroundColor="Transparent"
+                               Padding="20,15"
+                               HasShadow="False"
+                               CornerRadius="0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnTransactionHistoryClicked"/>
+							</Frame.GestureRecognizers>
+							<HorizontalStackLayout Spacing="15">
+								<!-- Icon -->
+								<Frame BackgroundColor="#2196F3"
+                                       CornerRadius="12"
+                                       Padding="12"
+                                       HasShadow="False"
+                                       WidthRequest="48"
+                                       HeightRequest="48">
+									<Label Text="🔄"
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- Text -->
+								<Label Text="Transaction History"
+                                       FontSize="16"
+                                       TextColor="#2D3E50"
+                                       VerticalOptions="Center"/>
+							</HorizontalStackLayout>
+						</Frame>
+
+						<!-- Return Order -->
+						<Frame BackgroundColor="Transparent"
+                               Padding="20,15"
+                               HasShadow="False"
+                               CornerRadius="0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnReturnOrderClicked"/>
+							</Frame.GestureRecognizers>
+							<HorizontalStackLayout Spacing="15">
+								<!-- Icon -->
+								<Frame BackgroundColor="#F44336"
+                                       CornerRadius="12"
+                                       Padding="12"
+                                       HasShadow="False"
+                                       WidthRequest="48"
+                                       HeightRequest="48">
+									<Label Text="↩️"
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- Text -->
+								<Label Text="Return Order"
+                                       FontSize="16"
+                                       TextColor="#2D3E50"
+                                       VerticalOptions="Center"/>
+							</HorizontalStackLayout>
+						</Frame>
+
+						<!-- Settings -->
+						<Frame BackgroundColor="Transparent"
+                               Padding="20,15"
+                               HasShadow="False"
+                               CornerRadius="0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnSettingsClicked"/>
+							</Frame.GestureRecognizers>
+							<HorizontalStackLayout Spacing="15">
+								<!-- Icon -->
+								<Frame BackgroundColor="#9C27B0"
+                                       CornerRadius="12"
+                                       Padding="12"
+                                       HasShadow="False"
+                                       WidthRequest="48"
+                                       HeightRequest="48">
+									<Label Text="⚙️"
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- Text -->
+								<Label Text="Settings"
+                                       FontSize="16"
+                                       TextColor="#2D3E50"
+                                       VerticalOptions="Center"/>
+							</HorizontalStackLayout>
+						</Frame>
+
+						<!-- Logout -->
+						<Frame BackgroundColor="Transparent"
+                               Padding="20,15"
+                               HasShadow="False"
+                               CornerRadius="0">
+							<Frame.GestureRecognizers>
+								<TapGestureRecognizer Tapped="OnLogoutClicked"/>
+							</Frame.GestureRecognizers>
+							<HorizontalStackLayout Spacing="15">
+								<!-- Icon -->
+								<Frame BackgroundColor="#F44336"
+                                       CornerRadius="12"
+                                       Padding="12"
+                                       HasShadow="False"
+                                       WidthRequest="48"
+                                       HeightRequest="48">
+									<Label Text="🚪"
+                                           FontSize="24"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+								</Frame>
+
+								<!-- Text -->
+								<Label Text="Logout"
+                                       FontSize="16"
+                                       TextColor="#2D3E50"
+                                       VerticalOptions="Center"/>
+							</HorizontalStackLayout>
+						</Frame>
+
+					</VerticalStackLayout>
+				</ScrollView>
+
+				<!-- Footer -->
+				<Label Grid.Row="2"
+                       Text="© 2026 Julieta Soft Drinks"
+                       FontSize="11"
+                       TextColor="#95A5A6"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       Padding="20"
+                       Margin="0,0,0,10"/>
+
+			</Grid>
+		</Frame>
+	</Grid>
+
+</ContentPage>
